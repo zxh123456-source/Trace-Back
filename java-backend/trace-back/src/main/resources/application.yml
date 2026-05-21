@@ -1,0 +1,39 @@
+server:
+  port: 8081
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3307/traceback?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:traceback}
+    password: ${DB_PASSWORD:traceback}
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  
+  flyway:
+    enabled: true
+    # 根据要求指定为 filesystem:db/migration
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: false
+
+mybatis-plus:
+  # 映射包路径
+  type-aliases-package: com.traceback.entity
+  # Mapper XML 路径
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    # 驼峰下划线转换
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# File upload settings
+file:
+  upload-dir: ./uploads/

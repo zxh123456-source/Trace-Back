@@ -1,0 +1,29 @@
+# 依赖包管理
+
+# FastAPI框架
+fastapi>=0.104.1
+uvicorn>=0.24.0
+
+# 数据验证
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# 大模型相关
+langchain>=0.1.0
+langchain-community>=0.0.10
+langgraph>=0.0.20
+llama-index>=0.10.0
+llama-index-readers-file>=0.1.0
+docx2txt>=0.8
+llama-index-vector-stores-milvus>=0.1.0
+llama-index-embeddings-dashscope>=0.1.0
+llama-index-llms-dashscope>=0.1.0
+llama-index-postprocessor-dashscope-rerank>=0.1.0
+pymilvus>=2.3.0
+dashscope>=1.0.0
+
+# HTTP请求
+requests>=2.31.0
+
+# 其他
+python-dotenv>=1.0.0

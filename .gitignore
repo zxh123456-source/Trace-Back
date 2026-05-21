@@ -1,0 +1,34 @@
+# Python
+python-backend/.venv/
+python-backend/__pycache__/
+python-backend/**/__pycache__/
+*.pyc
+python-backend/uploads/
+java-backend/trace-back/uploads/
+python-backend/logs/
+python-backend/milvus/
+
+# Environment
+.env
+*.env
+
+# Node
+frontend/trace-back/node_modules/
+frontend/trace-back/dist/
+
+# Java
+java-backend/trace-back/target/
+java-backend/trace-back/.mvn/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Deploy (contains server credentials)
+deploy.py
+
+# Claude Code / Gitee / Trae IDE configs
+.claude/
+.gitee/
+.trae/

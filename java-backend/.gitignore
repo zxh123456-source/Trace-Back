@@ -1,0 +1,14 @@
+# Ignore MySQL data directory
+/mysql/
+
+# Ignore generated OpenAPI spec
+/openapi.json
+
+# Ignore IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Ignore build artifacts
+target/

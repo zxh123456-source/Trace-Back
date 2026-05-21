@@ -1,0 +1,1 @@
+ALTER TABLE mistakes ADD COLUMN session_id VARCHAR(50) COMMENT '会话ID';

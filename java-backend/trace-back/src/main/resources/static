@@ -1,0 +1,300 @@
+/* 全局样式 */
+:root {
+    --primary-color: #4a90e2;
+    --secondary-color: #f5f7fa;
+    --border-color: #e4e7ed;
+    --text-color: #303133;
+    --light-text-color: #909399;
+    --user-msg-bg: #dcf8c6;
+    --agent-msg-bg: #ffffff;
+    --hover-color: #ecf5ff;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    overflow: hidden; /* 防止整个页面滚动 */
+}
+
+/* 主应用容器 */
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    width: 280px;
+    background-color: #fff;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+#new-session-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#new-session-btn:hover {
+    opacity: 0.9;
+}
+
+.session-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+
+.session-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.session-title {
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.delete-session-btn {
+    background: none;
+    border: none;
+    color: var(--light-text-color);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 5px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+.session-item:hover .delete-session-btn {
+    visibility: visible;
+    opacity: 1;
+}
+
+.delete-session-btn:hover {
+    color: #f56c6c;
+}
+
+.session-item:hover {
+    background-color: var(--hover-color);
+}
+
+.session-item.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+#mistakes-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#mistakes-btn:hover {
+    background-color: var(--hover-color);
+}
+
+/* 主内容区域 */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--secondary-color);
+}
+
+.chat-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--light-text-color);
+}
+
+.mode-selector .mode-btn {
+    margin-left: 10px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.mode-selector .mode-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* 聊天消息区域 */
+.chat-messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.message-bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.message-bubble.user {
+    background-color: var(--user-msg-bg);
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.message-bubble.agent {
+    background-color: var(--agent-msg-bg);
+    align-self: flex-start;
+    border: 1px solid var(--border-color);
+    border-bottom-left-radius: 2px;
+}
+
+.message-bubble .knowledge-card {
+    border-top: 1px solid #e0e0e0;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+.message-bubble .knowledge-card h4 {
+    margin: 0 0 5px 0;
+    font-size: 14px;
+}
+.message-bubble .knowledge-card p {
+    font-size: 12px;
+    color: var(--light-text-color);
+    margin: 0;
+}
+.message-bubble .knowledge-card .source {
+    font-style: italic;
+    font-size: 11px;
+}
+
+
+/* 输入区域 */
+.chat-input-area {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    background-color: #fff;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+}
+
+#user-input {
+    flex-grow: 1;
+    height: 40px;
+    max-height: 120px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    resize: vertical;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#send-btn, #reset-btn {
+    margin-left: 10px;
+    padding: 0 20px;
+    height: 40px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+}
+
+#reset-btn {
+    background-color: #f56c6c;
+}
+
+#send-btn:hover, #reset-btn:hover {
+    opacity: 0.9;
+}
+
+/* 确认保存容器 */
+.confirm-save-container {
+    position: absolute;
+    bottom: 100%; /* 显示在输入框上方 */
+    left: 0;
+    width: 100%;
+    background-color: var(--hover-color);
+    padding: 15px;
+    box-sizing: border-box;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.confirm-save-container p {
+    margin: 0;
+    margin-right: 20px;
+}
+
+#confirm-save-yes, #confirm-save-no {
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+#confirm-save-yes {
+    background-color: var(--primary-color);
+    color: white;
+    margin-right: 10px;
+}
+
+#confirm-save-no {
+    background-color: #fff;
+}
